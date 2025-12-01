@@ -1,0 +1,169 @@
+@extends('layouts.admin')
+
+@section('title', 'Edit Banner')
+@section('page-title', 'Edit Banner')
+@section('page-subtitle', 'Update banner carousel')
+
+@section('content')
+
+    <div class="bg-white rounded-lg shadow-lg p-6">
+        <form action="{{ route('banners.update', $banner) }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            @method('PATCH')
+
+            <!-- Title -->
+            <div class="mb-6">
+                <label for="title" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Title <span class="text-red-600">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="title" 
+                    name="title" 
+                    value="{{ old('title', $banner->title) }}"
+                    required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600 @error('title') border-red-500 @enderror"
+                >
+                @error('title')
+                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <!-- Description -->
+            <div class="mb-6">
+                <label for="description" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Description
+                </label>
+                <textarea 
+                    id="description" 
+                    name="description" 
+                    rows="3"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600"
+                >{{ old('description', $banner->description) }}</textarea>
+            </div>
+
+            <!-- Current Image -->
+            <div class="mb-6">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                    Current Image
+                </label>
+                <img src="{{ Storage::url($banner->image) }}" alt="{{ $banner->title }}" class="max-w-md rounded-lg shadow-lg">
+            </div>
+
+            <!-- New Image -->
+            <div class="mb-6">
+                <label for="image" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Change Image (Optional)
+                </label>
+                <input 
+                    type="file" 
+                    id="image" 
+                    name="image" 
+                    accept="image/*"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600"
+                    onchange="previewImage(event)"
+                >
+                <p class="text-sm text-gray-500 mt-1">Format: JPG, PNG, GIF, WebP. Max: 10MB. Kosongkan jika tidak ingin mengubah gambar</p>
+                
+                <!-- Image Preview -->
+                <div id="imagePreview" class="mt-4 hidden">
+                    <p class="text-sm font-semibold text-gray-700 mb-2">New Image Preview:</p>
+                    <img id="preview" src="" alt="Preview" class="max-w-md rounded-lg shadow-lg">
+                </div>
+            </div>
+
+            <!-- Button Text & URL -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label for="button_text" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Button Text
+                    </label>
+                    <input 
+                        type="text" 
+                        id="button_text" 
+                        name="button_text" 
+                        value="{{ old('button_text', $banner->button_text) }}"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600"
+                    >
+                </div>
+
+                <div>
+                    <label for="button_url" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Button URL
+                    </label>
+                    <input 
+                        type="text" 
+                        id="button_url" 
+                        name="button_url" 
+                        value="{{ old('button_url', $banner->button_url) }}"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600"
+                    >
+                </div>
+            </div>
+
+            <!-- Order & Status -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label for="order" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Order
+                    </label>
+                    <input 
+                        type="number" 
+                        id="order" 
+                        name="order" 
+                        value="{{ old('order', $banner->order) }}"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600"
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Status
+                    </label>
+                    <label class="flex items-center">
+                        <input 
+                            type="checkbox" 
+                            name="is_active" 
+                            value="1"
+                            {{ old('is_active', $banner->is_active) ? 'checked' : '' }}
+                            class="w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-600"
+                        >
+                        <span class="ml-2 text-sm text-gray-700">Active</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex items-center space-x-4 pt-6 border-t">
+                <button 
+                    type="submit" 
+                    class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition font-medium"
+                >
+                    Update Banner
+                </button>
+                <a 
+                    href="{{ route('banners.index') }}" 
+                    class="bg-gray-300 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-400 transition font-medium"
+                >
+                    Batal
+                </a>
+            </div>
+        </form>
+    </div>
+@endsection
+
+@push('extra-scripts')
+<script>
+    function previewImage(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('preview').src = e.target.result;
+                document.getElementById('imagePreview').classList.remove('hidden');
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+</script>
+@endpush

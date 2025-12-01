@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Nested Dropdown</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .submenu-dropdown {
+            position: relative;
+        }
+        
+        .nested-dropdown {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: calc(100% + 0.5rem);
+            min-width: 16rem;
+            max-width: 20rem;
+            z-index: 52;
+        }
+        
+        .nested-dropdown.expanded {
+            display: block !important;
+        }
+        
+        .nested-dropdown > div {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e5e7eb;
+            border-left: 3px solid #dc2626;
+        }
+    </style>
+</head>
+<body class="p-8">
+    <h1 class="text-2xl font-bold mb-4">Test Nested Dropdown (4 Levels)</h1>
+    
+    <div class="relative inline-block">
+        <button class="bg-blue-500 text-white px-4 py-2 rounded">Pemilu</button>
+        
+        <div class="absolute top-full left-0 mt-2 bg-white shadow-lg rounded-lg border" style="min-width: 200px;">
+            <!-- Level 1: 2019 -->
+            <div class="relative submenu-dropdown" data-submenu-id="38" 
+                 onmouseenter="showNestedDropdown(38)" 
+                 onmouseleave="hideNestedDropdown(38)">
+                <div class="submenu-button w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 transition flex items-center justify-between cursor-pointer group">
+                    <span class="flex-1 font-medium">2019</span>
+                    <svg class="w-4 h-4 flex-shrink-0 ml-2 transition-transform text-gray-400 group-hover:text-red-600" id="arrow-nested-38" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </div>
+                
+                <!-- Level 2: SDM -->
+                <div class="nested-dropdown" id="nested-38" style="display: none;">
+                    <div>
+                        <div class="relative submenu-dropdown" data-submenu-id="41" 
+                             onmouseenter="showNestedDropdown(41)" 
+                             onmouseleave="hideNestedDropdown(41)">
+                            <div class="submenu-button w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 transition flex items-center justify-between cursor-pointer group">
+                                <span class="flex-1 font-medium">SDM</span>
+                                <svg class="w-4 h-4 flex-shrink-0 ml-2 transition-transform text-gray-400 group-hover:text-red-600" id="arrow-nested-41" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </div>
+                            
+                            <!-- Level 3: SK, Laporan, etc -->
+                            <div class="nested-dropdown" id="nested-41" style="display: none;">
+                                <div>
+                                    <a href="#sk" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 transition">SK</a>
+                                    <a href="#laporan" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 transition">Laporan</a>
+                                    <a href="#berita" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 transition">Berita Acara</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="#penanganan" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 transition">Penanganan Pelanggaran</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-8 p-4 bg-gray-100 rounded">
+        <h2 class="font-bold mb-2">Console Log:</h2>
+        <div id="console" class="text-sm font-mono"></div>
+    </div>
+
+    <script>
+        // Show nested dropdown on hover
+        function showNestedDropdown(menuId) {
+            console.log('🟢 Show nested:', menuId);
+            logToPage('🟢 Show nested: ' + menuId);
+            
+            const nested = document.getElementById('nested-' + menuId);
+            const arrow = document.getElementById('arrow-nested-' + menuId);
+            
+            if (nested) {
+                nested.style.display = 'block';
+                nested.classList.add('expanded');
+                console.log('✓ Nested displayed');
+                logToPage('✓ Nested displayed');
+            } else {
+                console.log('❌ Nested not found');
+                logToPage('❌ Nested not found');
+            }
+            
+            if (arrow) {
+                arrow.style.transform = 'rotate(90deg)';
+            }
+        }
+        
+        // Hide nested dropdown on mouse leave
+        function hideNestedDropdown(menuId) {
+            console.log('🔴 Hide nested:', menuId);
+            logToPage('🔴 Hide nested: ' + menuId);
+            
+            const nested = document.getElementById('nested-' + menuId);
+            const arrow = document.getElementById('arrow-nested-' + menuId);
+            
+            if (nested) {
+                nested.style.display = 'none';
+                nested.classList.remove('expanded');
+                
+                // Hide all nested dropdowns inside
+                const allNested = nested.querySelectorAll('.nested-dropdown');
+                allNested.forEach(n => {
+                    n.style.display = 'none';
+                    n.classList.remove('expanded');
+                });
+                
+                // Reset all nested arrows
+                const allArrows = nested.querySelectorAll('[id^="arrow-nested-"]');
+                allArrows.forEach(arr => {
+                    arr.style.transform = 'rotate(0deg)';
+                });
+            }
+            
+            if (arrow) {
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+        
+        function logToPage(message) {
+            const consoleDiv = document.getElementById('console');
+            consoleDiv.innerHTML += message + '<br>';
+        }
+    </script>
+</body>
+</html>

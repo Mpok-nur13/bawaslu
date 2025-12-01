@@ -1,0 +1,304 @@
+=========================================
+DOKUMENTASI SISTEM CMS DINAMIS BAWASLU
+=========================================
+
+DAFTAR FILE YANG TELAH DIBUAT:
+
+1. DATABASE MIGRATIONS
+   - database/migrations/2025_11_26_000001_create_menus_table.php
+   - database/migrations/2025_11_26_000002_create_posts_table.php
+   - database/migrations/2025_11_26_000003_create_post_categories_table.php
+   - database/migrations/2025_11_26_000004_create_post_category_table.php
+
+2. MODELS
+   - app/Models/Menu.php
+   - app/Models/Post.php
+   - app/Models/PostCategory.php
+
+3. CONTROLLERS
+   - app/Http/Controllers/MenuController.php
+   - app/Http/Controllers/PostController.php
+   - app/Http/Controllers/PostCategoryController.php
+
+4. ROUTES
+   - routes/web.php (telah diupdate dengan semua route CMS)
+
+=========================================
+PENJELASAN STRUKTUR DATABASE
+=========================================
+
+TABLE: MENUS
+- id (Primary Key)
+- title: Judul menu
+- slug: URL-friendly slug (auto-generated)
+- url: Link destination
+- order: Urutan tampilan menu
+- is_active: Status menu aktif/tidak
+- timestamps: created_at, updated_at
+- soft deletes: untuk restore menu yang dihapus
+
+TABLE: POSTS
+- id (Primary Key)
+- title: Judul postingan
+- slug: URL-friendly slug (auto-generated)
+- content: Isi konten postingan
+- excerpt: Ringkasan postingan (optional)
+- featured_image: Path gambar featured
+- status: draft, published, atau archived
+- is_featured: Apakah postingan ditampilkan di featured
+- user_id: Foreign key ke users (penulis)
+- published_at: Tanggal publikasi
+- timestamps: created_at, updated_at
+- soft deletes
+
+TABLE: POST_CATEGORIES
+- id (Primary Key)
+- name: Nama kategori
+- slug: URL-friendly slug (auto-generated)
+- description: Deskripsi kategori
+- icon: Icon CSS class atau URL
+- timestamps: created_at, updated_at
+- soft deletes
+
+TABLE: POST_CATEGORY (Pivot Table)
+- post_id: Foreign key ke posts
+- post_category_id: Foreign key ke post_categories
+- Composite primary key untuk relasi many-to-many
+
+=========================================
+FITUR MODEL
+=========================================
+
+MODEL MENU:
+✓ Auto-generate slug dari title
+✓ Scope "active()" untuk mendapatkan menu aktif
+✓ Soft delete support
+✓ Mass assignment fillable properties
+
+MODEL POST:
+✓ Auto-generate slug dari title
+✓ Auto-set published_at saat status published
+✓ Relasi dengan User (author)
+✓ Relasi many-to-many dengan PostCategory
+✓ Scope "published()" untuk postingan published
+✓ Scope "featured()" untuk postingan featured
+✓ Scope "latest()" untuk postingan terbaru
+✓ Auto-generate excerpt dari content (jika tidak ada)
+✓ Soft delete support
+
+MODEL POSTCATEGORY:
+✓ Auto-generate slug dari name
+✓ Relasi many-to-many dengan Post
+✓ Soft delete support
+
+=========================================
+PENJELASAN CONTROLLERS
+=========================================
+
+MENUCONTROLLER:
+Methods:
+- index(): Tampilkan semua menu
+- create(): Form buat menu baru
+- store(): Simpan menu baru ke database
+- show(): Tampilkan detail menu
+- edit(): Form edit menu
+- update(): Update menu di database
+- destroy(): Hapus menu
+- updateOrder(): Update urutan menu via AJAX
+- toggleStatus(): Toggle status active/inactive menu
+
+POSTCONTROLLER:
+Admin Methods:
+- index(): Tampilkan semua postingan
+- create(): Form buat postingan baru
+- store(): Simpan postingan baru
+- show(): Tampilkan detail postingan
+- edit(): Form edit postingan
+- update(): Update postingan
+- destroy(): Hapus postingan
+- toggleFeatured(): Toggle status featured
+- publish(): Publikasikan postingan
+- archive(): Arsipkan postingan
+
+Frontend Methods:
+- frontendIndex(): Tampilkan daftar postingan di halaman publik
+- frontendShow(): Tampilkan detail postingan di halaman publik
+- frontendCategory(): Tampilkan postingan berdasarkan kategori
+
+POSTCATEGORYCONTROLLER:
+Methods:
+- index(): Tampilkan semua kategori
+- create(): Form buat kategori baru
+- store(): Simpan kategori baru
+- show(): Tampilkan detail kategori
+- edit(): Form edit kategori
+- update(): Update kategori
+- destroy(): Hapus kategori
+
+=========================================
+PENJELASAN ROUTES
+=========================================
+
+FRONTEND ROUTES:
+GET  /                          → Home page (welcome)
+GET  /blog                      → Daftar postingan
+GET  /blog/post/{slug}          → Detail postingan
+GET  /blog/category/{slug}      → Postingan per kategori
+
+ADMIN ROUTES (Protected - Memerlukan auth):
+GET    /menus                   → Daftar menu
+GET    /menus/create            → Form buat menu
+POST   /menus                   → Simpan menu
+GET    /menus/{id}              → Detail menu
+GET    /menus/{id}/edit         → Form edit menu
+PATCH  /menus/{id}              → Update menu
+DELETE /menus/{id}              → Hapus menu
+POST   /menus/update-order      → Update urutan menu
+PATCH  /menus/{id}/toggle-status → Toggle status menu
+
+GET    /categories              → Daftar kategori
+GET    /categories/create       → Form buat kategori
+POST   /categories              → Simpan kategori
+GET    /categories/{id}         → Detail kategori
+GET    /categories/{id}/edit    → Form edit kategori
+PATCH  /categories/{id}         → Update kategori
+DELETE /categories/{id}         → Hapus kategori
+
+GET    /posts                   → Daftar postingan
+GET    /posts/create            → Form buat postingan
+POST   /posts                   → Simpan postingan
+GET    /posts/{id}              → Detail postingan
+GET    /posts/{id}/edit         → Form edit postingan
+PATCH  /posts/{id}              → Update postingan
+DELETE /posts/{id}              → Hapus postingan
+PATCH  /posts/{id}/toggle-featured → Toggle featured status
+PATCH  /posts/{id}/publish      → Publikasikan postingan
+PATCH  /posts/{id}/archive      → Arsipkan postingan
+
+=========================================
+CARA MENGGUNAKAN
+=========================================
+
+1. JALANKAN MIGRATIONS:
+   php artisan migrate
+
+2. CREATE MENU:
+   - Navigate ke /menus
+   - Klik "Create New Menu"
+   - Isi title dan URL
+   - Set order untuk urutan tampilan
+   - Centang "Active" jika ingin menu tampil
+
+3. CREATE POST CATEGORY:
+   - Navigate ke /categories
+   - Klik "Create New Category"
+   - Isi nama kategori dan deskripsi
+   - Opsional: tambah icon CSS class
+
+4. CREATE POST:
+   - Navigate ke /posts
+   - Klik "Create New Post"
+   - Isi judul, konten, dan kategori
+   - Upload featured image (opsional)
+   - Pilih status (draft/published/archived)
+   - Centang "Featured" jika ingin ditampilkan di featured
+   - Klik Save
+
+5. TAMPILKAN DI FRONTEND:
+   - Post akan muncul di /blog jika status = published
+   - Featured post akan muncul di /blog dengan highlight
+   - Bisa filter berdasarkan kategori: /blog/category/{slug}
+   - Detail post bisa diakses di: /blog/post/{slug}
+
+=========================================
+VALIDASI & VALIDATION RULES
+=========================================
+
+MENU VALIDATION:
+- title: required, string, max 255
+- url: required, string, max 255
+- order: nullable, integer
+- is_active: nullable, boolean
+
+POST VALIDATION:
+- title: required, string, max 255
+- content: required, string
+- excerpt: nullable, string, max 500
+- featured_image: nullable, image, jpeg/png/jpg/gif, max 2MB
+- status: required, in:draft,published,archived
+- is_featured: nullable, boolean
+- categories: nullable, array, exists in post_categories
+
+CATEGORY VALIDATION:
+- name: required, string, max 255, unique
+- description: nullable, string
+- icon: nullable, string, max 255
+
+=========================================
+FITUR KEAMANAN
+=========================================
+
+✓ Auth middleware: Semua admin routes terlindungi
+✓ Image upload validation: Hanya jpeg/png/jpg/gif
+✓ File size limit: Max 2MB untuk image
+✓ Soft deletes: Data tidak benar-benar terhapus
+✓ User ownership: Post terikat dengan user yang membuat
+✓ Slug uniqueness: Setiap post/category harus unique slug
+
+=========================================
+CUSTOMIZATION & NEXT STEPS
+=========================================
+
+UNTUK MEMBUAT VIEWS (Blade Templates):
+1. Buat folder admin/posts, admin/menus, admin/categories
+2. Buat file index.blade.php, create.blade.php, edit.blade.php
+3. Gunakan form dengan @csrf dan @method('PATCH') untuk update
+
+UNTUK MENAMPILKAN MENU DI FRONTEND:
+Di welcome.blade.php atau layout, gunakan:
+
+@php
+    $menus = App\Models\Menu::active()->get();
+@endphp
+
+@foreach($menus as $menu)
+    <a href="{{ $menu->url }}">{{ $menu->title }}</a>
+@endforeach
+
+UNTUK MENAMPILKAN FEATURED POSTS:
+Di welcome.blade.php, gunakan:
+
+@php
+    $featured = App\Models\Post::featured()->limit(3)->get();
+@endphp
+
+@foreach($featured as $post)
+    <article>
+        <h2>{{ $post->title }}</h2>
+        <p>{{ $post->excerpt }}</p>
+        <a href="{{ route('posts.show', $post->slug) }}">Baca Selengkapnya</a>
+    </article>
+@endforeach
+
+=========================================
+TROUBLESHOOTING
+=========================================
+
+Q: Bagaimana jika category tidak muncul di post form?
+A: Pastikan sudah membuat minimal 1 category di /categories
+
+Q: Bagaimana cara restore menu yang sudah dihapus?
+A: Karena menggunakan soft delete, bisa gunakan:
+   Menu::withTrashed()->restore()
+
+Q: Bagaimana cara membuat pagination custom?
+A: Update pada controller frontendIndex() method:
+   $posts = Post::published()->paginate(10); // ubah 10 sesuai kebutuhan
+
+Q: Bagaimana cara menghapus file image saat delete post?
+A: Sudah ter-handle di PostController destroy() method
+
+=========================================
+Dibuat: 26 November 2025
+Version: 1.0
+=========================================

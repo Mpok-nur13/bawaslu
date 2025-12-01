@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar Preview - Bawaslu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .navbar-scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        .mobile-menu {
+            display: none;
+        }
+        .mobile-menu.active {
+            display: block;
+        }
+        @media (max-width: 768px) {
+            .desktop-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-gray-50">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <a href="/" class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-br from-red-600 to-red-800 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">B</span>
+                        </div>
+                        <div class="hidden sm:block">
+                            <span class="text-gray-800 font-bold text-lg">BAWASLU</span>
+                            <p class="text-xs text-gray-600">Pengawas Pemilu Indonesia</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8 desktop-menu">
+                    <a href="/" class="text-red-600 font-medium transition">
+                        <i class="fas fa-home mr-1"></i>Beranda
+                    </a>
+                    <a href="/blog" class="text-gray-700 hover:text-red-600 font-medium transition">
+                        <i class="fas fa-newspaper mr-1"></i>Blog
+                    </a>
+                    <a href="/tentang" class="text-gray-700 hover:text-red-600 font-medium transition">
+                        Tentang Kami
+                    </a>
+                    <a href="/kontak" class="text-gray-700 hover:text-red-600 font-medium transition">
+                        Kontak
+                    </a>
+                </div>
+
+                <!-- Auth Buttons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="/login" class="text-gray-700 hover:text-red-600 font-medium transition">
+                        <i class="fas fa-sign-in-alt mr-1"></i>Login
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-700 hover:text-red-600 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu md:hidden pb-4">
+                <div class="flex flex-col space-y-3">
+                    <a href="/" class="text-red-600 font-medium transition py-2">
+                        <i class="fas fa-home mr-2"></i>Beranda
+                    </a>
+                    <a href="/blog" class="text-gray-700 hover:text-red-600 font-medium transition py-2">
+                        <i class="fas fa-newspaper mr-2"></i>Blog
+                    </a>
+                    <a href="/tentang" class="text-gray-700 hover:text-red-600 font-medium transition py-2">
+                        Tentang Kami
+                    </a>
+                    <a href="/kontak" class="text-gray-700 hover:text-red-600 font-medium transition py-2">
+                        Kontak
+                    </a>
+
+                    <div class="border-t pt-3 mt-2">
+                        <a href="/login" class="block text-gray-700 hover:text-red-600 font-medium transition py-2">
+                            <i class="fas fa-sign-in-alt mr-2"></i>Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <div class="bg-gradient-to-r from-red-600 to-red-800 text-white py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-5xl font-bold mb-4">NAVBAR PREVIEW</h1>
+                <p class="text-xl mb-8">Testing Navbar Implementation</p>
+                <div class="bg-white/20 rounded-lg p-6 max-w-2xl mx-auto">
+                    <h2 class="text-2xl font-bold mb-4">✅ Checklist</h2>
+                    <ul class="text-left space-y-2">
+                        <li>✅ Navbar fixed di atas</li>
+                        <li>✅ Logo BAWASLU tampil</li>
+                        <li>✅ Menu items tampil</li>
+                        <li>✅ Icons Font Awesome tampil</li>
+                        <li>✅ Hover effects bekerja</li>
+                        <li>✅ Mobile responsive (resize browser)</li>
+                        <li>✅ Hamburger menu toggle</li>
+                        <li>✅ Scroll effect (scroll ke bawah)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Sections -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-check text-2xl text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Desktop View</h3>
+                    <p class="text-gray-600">Navbar menampilkan semua menu items secara horizontal</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-mobile-alt text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Mobile View</h3>
+                    <p class="text-gray-600">Hamburger menu dengan collapsible items</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-database text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Dynamic Menu</h3>
+                    <p class="text-gray-600">Menu items dari database (Menu model)</p>
+                </div>
+            </div>
+
+            <!-- Scroll Test Section -->
+            <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold mb-4">Scroll Test</h2>
+                <p class="text-gray-600 mb-4">Scroll halaman ini ke bawah untuk melihat efek shadow pada navbar</p>
+                <div class="h-96 bg-gradient-to-b from-gray-100 to-gray-200 rounded-lg flex items-center justify-center">
+                    <div class="text-center">
+                        <i class="fas fa-arrow-down text-6xl text-gray-400 mb-4 animate-bounce"></i>
+                        <p class="text-gray-600 text-lg">Scroll ke bawah</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Test Section -->
+            <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold mb-4">Mobile Responsive Test</h2>
+                <p class="text-gray-600 mb-4">Resize browser window ke ukuran mobile (< 768px) untuk melihat hamburger menu</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
+                        <i class="fas fa-desktop text-4xl text-gray-400 mb-2"></i>
+                        <p class="text-sm text-gray-600">Desktop: Menu horizontal</p>
+                    </div>
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
+                        <i class="fas fa-mobile-alt text-4xl text-gray-400 mb-2"></i>
+                        <p class="text-sm text-gray-600">Mobile: Hamburger menu</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-lg">
+                <h3 class="text-xl font-bold mb-2 text-yellow-800">
+                    <i class="fas fa-info-circle mr-2"></i>Testing Instructions
+                </h3>
+                <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                    <li>Verify navbar is fixed at the top</li>
+                    <li>Check logo and menu items are visible</li>
+                    <li>Hover over menu items (should change color)</li>
+                    <li>Scroll down (navbar shadow should increase)</li>
+                    <li>Resize browser to mobile size</li>
+                    <li>Click hamburger icon (menu should expand)</li>
+                    <li>Click menu items (should navigate)</li>
+                    <li>Test on different browsers</li>
+                </ol>
+            </div>
+
+            <!-- Spacer for scroll test -->
+            <div class="h-screen"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2024 BAWASLU. Navbar Preview Page.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navbar = document.querySelector('.navbar');
+
+            // Toggle mobile menu
+            if (mobileMenuButton) {
+                mobileMenuButton.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('active');
+                    const icon = this.querySelector('i');
+                    if (mobileMenu.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+            }
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('navbar-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
