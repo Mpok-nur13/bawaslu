@@ -59,7 +59,7 @@
                             <div class="hidden bg-white" id="division-{{ $division->id }}">
                                 @foreach($division->activeChildren as $item)
                                     <a 
-                                        href="{{ $item->actual_url }}" 
+                                        href="{{ $item->smart_url }}" 
                                         class="block pl-10 pr-4 py-2 text-sm text-gray-600 hover:bg-red-50 hover:text-red-700 transition"
                                     >
                                         {{ $item->title }}
@@ -70,7 +70,7 @@
                     @else
                         <!-- Division without items - Direct link -->
                         <a 
-                            href="{{ $division->actual_url }}" 
+                            href="{{ $division->smart_url }}" 
                             class="block pl-6 pr-4 py-2 text-sm text-gray-700 hover:bg-red-100 hover:text-red-600 transition bg-gray-50 border-b border-gray-100 flex items-center"
                         >
                             <svg class="w-3 h-3 mr-2 flex-shrink-0 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
@@ -85,7 +85,7 @@
     @else
         <!-- Item without children - Direct link -->
         <a 
-            href="{{ $child->actual_url }}" 
+            href="{{ $child->smart_url }}" 
             class="block px-4 py-2.5 text-sm font-bold text-red-700 hover:bg-red-50 transition border-b border-gray-200"
         >
             {{ $child->title }}

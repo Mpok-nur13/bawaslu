@@ -48,8 +48,16 @@ class FortifyServiceProvider extends ServiceProvider
             return view('auth.reset-password', ['request' => $request]);
         });
 
-        // Redirect after login
-        Fortify::redirects('login', '/dashboard');
+        // Redirect after login based on role
+        Fortify::redirects('login', function () {
+            $user = auth()->user();
+            
+            if ($user && $user->role === 'anggota') {
+                return route('anggota.dashboard');
+            }
+            
+            return route('dashboard');
+        });
 
         RateLimiter::for('login', function (Request $request) {
             $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());

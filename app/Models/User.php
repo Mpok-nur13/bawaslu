@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -52,5 +53,29 @@ class User extends Authenticatable
     public function posts()
     {
         return $this->hasMany(\App\Models\Post::class);
+    }
+
+    /**
+     * Get all regulation documents uploaded by this user
+     */
+    public function regulationDocuments()
+    {
+        return $this->hasMany(\App\Models\RegulationDocument::class);
+    }
+
+    /**
+     * Check if user is admin
+     */
+    public function isAdmin()
+    {
+        return $this->role === 'admin';
+    }
+
+    /**
+     * Check if user is anggota
+     */
+    public function isAnggota()
+    {
+        return $this->role === 'anggota';
     }
 }

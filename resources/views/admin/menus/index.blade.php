@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="container mx-auto">
-    <div class="flex justify-between items-center mb-6">
+        <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold text-gray-800">Manajemen Menu</h1>
         <a href="{{ route('menus.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
             <i class="fas fa-plus mr-2"></i>Buat Menu Baru
@@ -408,4 +408,8 @@
     };
 </script>
 @endpush
+
+    <div class="mt-6">
+        <x-back-button />
+    </div>
 @endsection

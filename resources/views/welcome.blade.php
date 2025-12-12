@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIPADU - Sistem Informasi Padu</title>
+    <title>SIPADU - Sistem Informasi Pengawasan Terpadu</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @keyframes fadeInUp {
@@ -145,7 +145,7 @@
                     </div>
                     <div>
                         <h1 class="text-xl font-bold text-gray-800">SIPADU</h1>
-                        <p class="text-xs text-gray-600">Sistem Informasi Padu</p>
+                        <p class="text-xs text-gray-600">Sistem Informasi Pengawasan Terpadu</p>
                     </div>
                 </div>
                 <div class="hidden md:flex space-x-8">
@@ -353,7 +353,7 @@
                             </div>
                             <div>
                                 <h3 class="font-semibold text-lg mb-1">Email</h3>
-                                <p class="text-gray-300">info@sipadu.go.id</p>
+                                <p class="text-gray-300">datin.bawaslusumbawa@gmail.com</p>
                             </div>
                         </div>
 
@@ -365,7 +365,7 @@
                             </div>
                             <div>
                                 <h3 class="font-semibold text-lg mb-1">Telepon</h3>
-                                <p class="text-gray-300">+62 21 31930163</p>
+                                <p class="text-gray-300">0858-0461-54091</p>
                             </div>
                         </div>
                     </div>
@@ -401,7 +401,7 @@
             <div class="grid md:grid-cols-4 gap-8 mb-8">
                 <div>
                     <h4 class="text-white font-bold text-lg mb-4">SIPADU</h4>
-                    <p class="text-sm">Sistem Informasi Padu</p>
+                    <p class="text-sm">Sistem Informasi Pengawasan Terpadu</p>
                 </div>
                 <div>
                     <h4 class="text-white font-bold text-lg mb-4">Tautan Cepat</h4>

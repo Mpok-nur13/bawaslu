@@ -14,7 +14,7 @@ class UserController extends Controller
      */
     public function index()
     {
-        $users = User::latest()->get();
+        $users = User::withCount(['posts', 'regulationDocuments'])->latest()->get();
         return view('admin.users.index', compact('users'));
     }
 
@@ -35,6 +35,7 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => ['required', 'confirmed', Password::min(8)],
+            'role' => 'required|in:admin,anggota',
         ]);
 
         $validated['password'] = Hash::make($validated['password']);
@@ -71,6 +72,7 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
             'password' => ['nullable', 'confirmed', Password::min(8)],
+            'role' => 'required|in:admin,anggota',
         ]);
 
         // Only update password if provided

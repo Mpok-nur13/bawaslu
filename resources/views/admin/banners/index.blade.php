@@ -5,8 +5,7 @@
 @section('page-subtitle', 'Kelola banner carousel homepage')
 
 @section('content')
-
-    @if (session('success'))
+        @if (session('success'))
         <div class="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg mb-6">
             {{ session('success') }}
         </div>
@@ -92,5 +91,9 @@
             <li>• Hanya banner dengan status "Active" yang akan ditampilkan di homepage</li>
             <li>• Maksimal ukuran file: 10MB (support JPG, PNG, GIF, WebP)</li>
         </ul>
+    </div>
+
+    <div class="mt-6">
+        <x-back-button />
     </div>
 @endsection

@@ -5,7 +5,7 @@
 @section('page-subtitle', 'Kelola user dan akses admin')
 
 @section('content')
-    <div class="mb-6">
+        <div class="mb-6">
         <div class="flex justify-between items-center">
             <div>
                 <h1 class="text-3xl font-bold text-gray-800">Manage Users</h1>
@@ -37,6 +37,7 @@
                         <tr>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Posts</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Joined</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider no-sort">Actions</th>
@@ -69,9 +70,19 @@
                                 @endif
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
-                                    {{ $user->posts->count() }} posts
+                                <span class="px-2 py-1 text-xs font-semibold rounded-full {{ $user->role === 'admin' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800' }}">
+                                    {{ $user->role === 'admin' ? 'Admin' : 'Anggota' }}
                                 </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-xs space-y-1">
+                                    <div class="px-2 py-1 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                        {{ $user->posts_count }} posts
+                                    </div>
+                                    <div class="px-2 py-1 font-semibold rounded-full bg-green-100 text-green-800">
+                                        {{ $user->regulation_documents_count }} docs
+                                    </div>
+                                </div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                 {{ $user->created_at->format('d M Y') }}
@@ -116,5 +127,9 @@
             <li>• Password minimal 8 karakter</li>
             <li>• Email harus unik untuk setiap user</li>
         </ul>
+    </div>
+
+    <div class="mt-6">
+        <x-back-button />
     </div>
 @endsection

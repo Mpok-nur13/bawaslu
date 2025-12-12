@@ -68,22 +68,22 @@
             </div>
         </div>
 
-        <!-- Total Banners -->
+        <!-- Total Documents -->
         <div class="bg-white border-l-4 border-red-500 rounded-lg shadow-lg p-6 hover:shadow-xl transition">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-gray-600 text-sm font-semibold uppercase">Banners</p>
-                    <p class="text-4xl font-bold text-gray-900 mt-2">{{ $stats['total_banners'] }}</p>
-                    <p class="text-xs text-gray-600 mt-1 font-medium">{{ $stats['active_banners'] }} active</p>
+                    <p class="text-gray-600 text-sm font-semibold uppercase">Documents</p>
+                    <p class="text-4xl font-bold text-gray-900 mt-2">{{ $stats['total_regulation_documents'] }}</p>
+                    <p class="text-xs text-gray-600 mt-1 font-medium">{{ $stats['anggota_users'] }} anggota</p>
                 </div>
                 <div class="bg-red-100 rounded-full p-4">
                     <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                     </svg>
                 </div>
             </div>
             <div class="mt-4 pt-4 border-t border-gray-200">
-                <a href="{{ route('banners.index') }}" class="text-sm text-red-600 hover:text-red-800 font-semibold">
+                <a href="{{ route('regulation-documents.index') }}" class="text-sm text-red-600 hover:text-red-800 font-semibold">
                     Lihat semua →
                 </a>
             </div>
@@ -114,9 +114,9 @@
     <!-- Additional Info -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
 
-        <!-- Top Authors -->
+        <!-- Top Contributors -->
         <div class="bg-white rounded-lg shadow-lg p-6">
-            <h3 class="text-lg font-bold text-gray-900 mb-4">Top Authors</h3>
+            <h3 class="text-lg font-bold text-gray-900 mb-4">Top Contributors</h3>
             <div class="space-y-3">
                 @forelse($topAuthors as $author)
                     <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
@@ -126,10 +126,10 @@
                             </div>
                             <div>
                                 <p class="text-sm font-semibold text-gray-900">{{ $author->name }}</p>
-                                <p class="text-xs text-gray-600">{{ $author->posts_count }} posts</p>
+                                <p class="text-xs text-gray-600">{{ $author->posts_count + $author->regulation_documents_count }} uploads</p>
                             </div>
                         </div>
-                        <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-full">{{ $author->posts_count }}</span>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-full">{{ $author->posts_count + $author->regulation_documents_count }}</span>
                     </div>
                 @empty
                     <p class="text-sm text-gray-600 text-center py-4">Belum ada data</p>

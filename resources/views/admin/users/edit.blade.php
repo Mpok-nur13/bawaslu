@@ -47,6 +47,25 @@
                 @enderror
             </div>
 
+            <!-- Role -->
+            <div class="mb-6">
+                <label for="role" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Role <span class="text-red-600">*</span>
+                </label>
+                <select 
+                    id="role" 
+                    name="role" 
+                    required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600 @error('role') border-red-500 @enderror"
+                >
+                    <option value="admin" {{ old('role', $user->role) == 'admin' ? 'selected' : '' }}>Admin (Full Access)</option>
+                    <option value="anggota" {{ old('role', $user->role) == 'anggota' ? 'selected' : '' }}>Anggota (Hanya Dokumen)</option>
+                </select>
+                @error('role')
+                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
             <!-- Password (Optional) -->
             <div class="mb-6">
                 <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">

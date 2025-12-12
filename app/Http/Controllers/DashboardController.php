@@ -13,6 +13,11 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        // Redirect based on role
+        if (auth()->user()->isAnggota()) {
+            return redirect()->route('anggota.dashboard');
+        }
+
         // Get statistics
         $stats = [
             'total_users' => User::count(),
@@ -24,6 +29,8 @@ class DashboardController extends Controller
             'active_menus' => Menu::where('is_active', true)->count(),
             'total_banners' => Banner::count(),
             'active_banners' => Banner::where('is_active', true)->count(),
+            'total_regulation_documents' => \App\Models\RegulationDocument::count(),
+            'anggota_users' => User::where('role', 'anggota')->count(),
         ];
 
         // Get recent posts
@@ -44,9 +51,9 @@ class DashboardController extends Controller
             'archived' => Post::where('status', 'archived')->count(),
         ];
 
-        // Get top authors
-        $topAuthors = User::withCount('posts')
-            ->orderBy('posts_count', 'desc')
+        // Get top authors (by posts and regulation documents uploaded)
+        $topAuthors = User::withCount(['posts', 'regulationDocuments'])
+            ->orderByRaw('(posts_count + regulation_documents_count) desc')
             ->take(5)
             ->get();
 

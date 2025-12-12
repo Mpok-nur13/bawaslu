@@ -67,13 +67,13 @@ return [
     | Home Path
     |--------------------------------------------------------------------------
     |
-    | Here you may configure the path where users will get redirected during
-    | authentication or password reset when the operations are successful
-    | and the user is authenticated. You are free to change this value.
+    | This is used as fallback redirect path. The actual redirect after login
+    | is handled by FortifyServiceProvider which redirects based on user role.
+    | Set to '/' so unauthenticated users see the public homepage.
     |
     */
 
-    'home' => '/home',
+    'home' => '/',
 
     /*
     |--------------------------------------------------------------------------

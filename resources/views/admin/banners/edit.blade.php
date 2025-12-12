@@ -14,15 +14,15 @@
             <!-- Title -->
             <div class="mb-6">
                 <label for="title" class="block text-sm font-semibold text-gray-700 mb-2">
-                    Title <span class="text-red-600">*</span>
+                    Title (Optional)
                 </label>
                 <input 
                     type="text" 
                     id="title" 
                     name="title" 
                     value="{{ old('title', $banner->title) }}"
-                    required
                     class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600 @error('title') border-red-500 @enderror"
+                    placeholder="Kosongkan jika tidak ingin menampilkan teks"
                 >
                 @error('title')
                     <p class="text-red-500 text-sm mt-1">{{ $message }}</p>

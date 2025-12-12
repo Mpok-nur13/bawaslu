@@ -13,6 +13,7 @@ class Profile extends Model
         'position',
         'phone',
         'email',
+        'address',
         'photo',
         'description',
         'education',

@@ -119,8 +119,8 @@
                         <span class="text-white font-bold text-xl">S</span>
                     </div>
                     <div>
-                        <h1 class="text-lg font-bold">SIPADU</h1>
-                        <p class="text-xs text-gray-400">Admin Panel</p>
+                        <h1 class="text-lg font-bold text-white">SIPADU</h1>
+                        <p class="text-xs text-gray-300 font-medium">Admin Panel</p>
                     </div>
                 </div>
                 <button id="closeSidebar" class="lg:hidden text-gray-400 hover:text-white">

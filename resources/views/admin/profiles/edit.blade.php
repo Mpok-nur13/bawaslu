@@ -5,6 +5,7 @@
 @section('page-subtitle', 'Perbarui informasi data')
 
 @section('content')
+    <x-back-button :url="route('profiles.index', ['type' => $profile->type])" text="Kembali ke Daftar" />
 
     <div class="bg-white rounded-lg shadow-lg p-6">
         <form action="{{ route('profiles.update', $profile) }}" method="POST" enctype="multipart/form-data">
@@ -134,6 +135,19 @@
                         </div>
                     </div>
 
+                    <!-- Alamat -->
+                    <div>
+                        <label for="address" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Alamat
+                        </label>
+                        <textarea name="address" id="address" rows="3" 
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600 @error('address') border-red-500 @enderror"
+                            placeholder="Masukkan alamat lengkap">{{ old('address', $profile->address) }}</textarea>
+                        @error('address')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
                     <!-- Deskripsi -->
                     <div>
                         <label for="description" class="block text-sm font-semibold text-gray-700 mb-2">
@@ -194,7 +208,7 @@
     </div>
 @endsection
 
-@push('extra-scripts')
+@push('scripts')
 <script>
     const uploadArea = document.getElementById('uploadArea');
     const photoInput = document.getElementById('photo');

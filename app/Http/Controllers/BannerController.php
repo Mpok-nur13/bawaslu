@@ -31,7 +31,7 @@ class BannerController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'title' => 'required|string|max:255',
+            'title' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:10240', // Max 10MB
             'button_text' => 'nullable|string|max:100',
@@ -78,7 +78,7 @@ class BannerController extends Controller
     public function update(Request $request, Banner $banner)
     {
         $validated = $request->validate([
-            'title' => 'required|string|max:255',
+            'title' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:10240', // Max 10MB
             'button_text' => 'nullable|string|max:100',
@@ -88,6 +88,11 @@ class BannerController extends Controller
         ]);
 
         $validated['is_active'] = $request->has('is_active');
+        
+        // If title is empty string, set to null
+        if (empty($validated['title'])) {
+            $validated['title'] = null;
+        }
 
         // Handle image upload
         if ($request->hasFile('image')) {

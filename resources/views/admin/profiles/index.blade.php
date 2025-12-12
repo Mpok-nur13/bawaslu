@@ -5,8 +5,7 @@
 @section('page-subtitle', 'Kelola data ' . ($type == 'profile' ? 'profil pejabat' : 'struktur organisasi'))
 
 @section('content')
-
-    @if(session('success'))
+        @if(session('success'))
         <div class="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg mb-6">
             {{ session('success') }}
         </div>
@@ -14,14 +13,20 @@
 
     <!-- Filter Tabs -->
     <div class="bg-white rounded-lg shadow-lg p-4 mb-6">
-        <div class="flex space-x-2">
-            <a href="{{ route('profiles.index', ['type' => 'profile']) }}" 
-               class="px-4 py-2 rounded-lg font-medium {{ $type == 'profile' ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">
-                Profil Lembaga
-            </a>
-            <a href="{{ route('profiles.index', ['type' => 'structure']) }}" 
-               class="px-4 py-2 rounded-lg font-medium {{ $type == 'structure' ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">
-                Struktur Organisasi
+        <div class="flex justify-between items-center">
+            <div class="flex space-x-2">
+                <a href="{{ route('profiles.index', ['type' => 'profile']) }}" 
+                   class="px-4 py-2 rounded-lg font-medium {{ $type == 'profile' ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">
+                    Profil Lembaga
+                </a>
+                <a href="{{ route('profiles.index', ['type' => 'structure']) }}" 
+                   class="px-4 py-2 rounded-lg font-medium {{ $type == 'structure' ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">
+                    Struktur Organisasi
+                </a>
+            </div>
+            <a href="{{ route('profiles.create', ['type' => $type]) }}" 
+               class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition font-medium">
+                <i class="fas fa-plus mr-2"></i> Tambah {{ $type == 'profile' ? 'Profil' : 'Struktur' }}
             </a>
         </div>
     </div>
@@ -123,5 +128,9 @@
             <li>• Hanya data dengan status "Aktif" yang akan ditampilkan di website</li>
             <li>• Maksimal ukuran foto: 5MB (support JPG, PNG, WebP)</li>
         </ul>
+    </div>
+
+    <div class="mt-6">
+        <x-back-button />
     </div>
 @endsection

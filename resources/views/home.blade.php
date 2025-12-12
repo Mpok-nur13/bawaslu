@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('title', 'SIPADU - Sistem Informasi Padu')
+@section('title', 'SIPADU - Sistem Informasi Pengawasan Terpadu')
 
 @section('content')
     <!-- Hero Section with Carousel -->
@@ -316,7 +316,7 @@
                         <span class="text-white font-bold text-xl">S</span>
                     </div>
                     <h3 class="text-lg font-bold mb-2">SIPADU</h3>
-                    <p class="text-gray-400 text-sm">Sistem Informasi Padu</p>
+                    <p class="text-gray-400 text-sm">Sistem Informasi Pengawasan Terpadu</p>
                 </div>
                 <div>
                     <h4 class="font-bold mb-4">Menu</h4>
@@ -329,8 +329,8 @@
                 <div>
                     <h4 class="font-bold mb-4">Hubungi</h4>
                     <ul class="space-y-2 text-gray-400 text-sm">
-                        <li><a href="mailto:info@sipadu.go.id" class="hover:text-red-600 transition">info@sipadu.go.id</a></li>
-                        <li><a href="tel:+62-21-123-4567" class="hover:text-red-600 transition">+62-21-123-4567</a></li>
+                        <li><a href="mailto:datin.bawaslusumbawa@gmail.com" class="hover:text-red-600 transition">datin.bawaslusumbawa@gmail.com</a></li>
+                        <li><a href="tel:+62-858-0461-54091" class="hover:text-red-600 transition">0858-0461-54091</a></li>
                     </ul>
                 </div>
                 <div>

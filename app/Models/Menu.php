@@ -49,6 +49,14 @@ class Menu extends Model
     }
 
     /**
+     * Relasi ke Documents
+     */
+    public function documents()
+    {
+        return $this->hasMany(Document::class)->orderBy('order');
+    }
+
+    /**
      * Relasi ke Children yang aktif
      */
     public function activeChildren()
@@ -78,6 +86,29 @@ class Menu extends Model
     }
 
     /**
+     * Get smart URL based on user role
+     * Converts admin URLs to anggota URLs for anggota users
+     */
+    public function getSmartUrlAttribute()
+    {
+        $url = $this->actual_url;
+        
+        // If user is anggota, convert admin URLs to anggota URLs
+        if (auth()->check() && auth()->user()->role === 'anggota') {
+            // Convert /regulation-documents to /anggota/regulation-documents
+            if (str_starts_with($url, '/regulation-documents')) {
+                $url = '/anggota' . $url;
+            }
+            // Convert /documents to /anggota/documents  
+            if (str_starts_with($url, '/documents') && !str_starts_with($url, '/anggota/documents')) {
+                $url = '/anggota' . $url;
+            }
+        }
+        
+        return $url;
+    }
+
+    /**
      * Scope untuk mendapatkan menu yang aktif saja
      */
     public function scopeActive($query)
@@ -99,6 +130,21 @@ class Menu extends Model
     public function descendants()
     {
         return $this->children()->with('descendants');
+    }
+
+    /**
+     * Get all descendant IDs (including children, grandchildren, etc.)
+     * Useful for querying documents in all sub-menus
+     */
+    public function getAllDescendantIds()
+    {
+        $ids = collect([$this->id]);
+        
+        foreach ($this->children as $child) {
+            $ids = $ids->merge($child->getAllDescendantIds());
+        }
+        
+        return $ids;
     }
 
     /**

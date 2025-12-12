@@ -15,6 +15,16 @@
                     </div>
                     <h1 class="text-3xl font-bold text-gray-800 mb-2">Login</h1>
                     <p class="text-gray-600">Masuk ke akun Anda</p>
+                    
+                    <!-- Role Info -->
+                    <div class="mt-4 flex justify-center gap-2">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                            <i class="fas fa-user-shield mr-1"></i> Admin
+                        </span>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                            <i class="fas fa-user mr-1"></i> Anggota
+                        </span>
+                    </div>
                 </div>
 
                 <!-- Form -->
@@ -120,9 +130,15 @@
                     <div class="flex-1 border-t border-gray-300"></div>
                 </div>
 
-                <!-- Admin Notice -->
-                <div class="text-center delay-3 fade-in-up text-sm text-gray-600">
-                    <p>Untuk membuat akun baru, hubungi administrator</p>
+                <!-- Role Info Box -->
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 delay-3 fade-in-up">
+                    <h3 class="text-sm font-semibold text-blue-800 mb-2">ℹ️ Informasi Login:</h3>
+                    <ul class="text-xs text-blue-700 space-y-1 text-left">
+                        <li>• <strong>Admin:</strong> Akses penuh ke semua fitur sistem</li>
+                        <li>• <strong>Anggota:</strong> Dapat menambahkan dokumen regulasi</li>
+                        <li>• Gunakan email dan password yang diberikan oleh admin</li>
+                        <li>• Untuk membuat akun baru, hubungi administrator</li>
+                    </ul>
                 </div>
             </div>
 
