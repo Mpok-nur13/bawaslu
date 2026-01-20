@@ -12,11 +12,16 @@ class RegulationDocumentController extends Controller
     public function index(Request $request)
     {
         $menuId = $request->get('menu_id');
+        $search = $request->get('search');
+        $status = $request->get('status');
+        $perPage = $request->get('per_page', 15);
+        
         $menu = $menuId ? Menu::with('children')->find($menuId) : null;
 
         // Admin can see all documents (from all users including anggota)
         $query = RegulationDocument::with(['menu', 'user']);
 
+        // Filter by menu
         if ($menuId && $menu) {
             // Get all descendant menu IDs (including children and grandchildren)
             $menuIds = $menu->getAllDescendantIds();
@@ -25,10 +30,33 @@ class RegulationDocumentController extends Controller
             $query->whereIn('menu_id', $menuIds);
         }
 
-        // Get all documents without pagination for DataTables
-        $documents = $query->latest()->get();
+        // Search functionality
+        if ($search) {
+            $query->where(function($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('document_number', 'like', "%{$search}%")
+                  ->orWhere('description', 'like', "%{$search}%")
+                  ->orWhereHas('user', function($userQuery) use ($search) {
+                      $userQuery->where('name', 'like', "%{$search}%");
+                  });
+            });
+        }
 
-        return view('admin.regulation-documents.index', compact('documents', 'menu'));
+        // Filter by status
+        if ($status !== null && $status !== '') {
+            $query->where('is_active', $status === '1');
+        }
+
+        // Get documents with pagination
+        $documents = $query->latest()->paginate($perPage);
+        
+        // Preserve query parameters in pagination links
+        $documents->appends($request->query());
+
+        // Get all menus for filter dropdown
+        $allMenus = Menu::whereHas('regulationDocuments')->orderBy('title')->get();
+
+        return view('admin.regulation-documents.index', compact('documents', 'menu', 'allMenus', 'search', 'status', 'perPage'));
     }
 
     public function create(Request $request)

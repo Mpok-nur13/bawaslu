@@ -57,6 +57,14 @@ class Menu extends Model
     }
 
     /**
+     * Relasi ke Regulation Documents
+     */
+    public function regulationDocuments()
+    {
+        return $this->hasMany(RegulationDocument::class);
+    }
+
+    /**
      * Relasi ke Children yang aktif
      */
     public function activeChildren()

@@ -12,20 +12,44 @@ class DocumentController extends Controller
     public function index(Request $request)
     {
         $menuId = $request->get('menu_id');
+        $search = $request->get('search');
+        $status = $request->get('status');
+        $perPage = $request->get('per_page', 15);
+        
         $menu = $menuId ? Menu::findOrFail($menuId) : null;
         
-        // Get all documents without pagination for DataTables
-        $documents = Document::with('menu')
-            ->when($menuId, function($query) use ($menuId) {
-                return $query->where('menu_id', $menuId);
-            })
-            ->latest()
-            ->get();
+        // Build query with filters
+        $query = Document::with('menu');
+        
+        // Filter by menu
+        if ($menuId) {
+            $query->where('menu_id', $menuId);
+        }
+        
+        // Search functionality
+        if ($search) {
+            $query->where(function($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('document_number', 'like', "%{$search}%")
+                  ->orWhere('description', 'like', "%{$search}%");
+            });
+        }
+
+        // Filter by status
+        if ($status !== null && $status !== '') {
+            $query->where('is_active', $status === '1');
+        }
+        
+        // Get documents with pagination
+        $documents = $query->latest()->paginate($perPage);
+        
+        // Preserve query parameters in pagination links
+        $documents->appends($request->query());
         
         // Get document type menus by IDs
         $menus = Menu::whereIn('id', [66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77])->get();
         
-        return view('admin.documents.index', compact('documents', 'menus', 'menu'));
+        return view('admin.documents.index', compact('documents', 'menus', 'menu', 'search', 'status', 'perPage'));
     }
 
     public function create(Request $request)
